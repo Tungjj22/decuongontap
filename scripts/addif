@@ -1,0 +1,5 @@
+#!/bin/bash
+# Thay xx bang so thu tu may va eth0 bang ten card mang thuc te.
+sudo ip addr add 192.168.10.xx/24 dev eth0
+sudo ip link set eth0 up
+sudo ip route replace default via 192.168.10.1

@@ -1,0 +1,14 @@
+#!/bin/bash
+read -p "Nhap ten user: " ten
+if grep -q "^${ten}:" /etc/passwd; then
+  echo "User $ten co ton tai."
+  shell=$(getent passwd "$ten" | cut -d: -f7)
+  if [ "$shell" = "/sbin/nologin" ] || [ "$shell" = "/usr/sbin/nologin" ] || [ "$shell" = "/bin/false" ]; then
+    echo "User khong duoc phep dang nhap shell."
+  else
+    echo "Tai khoan co shell dang nhap."
+    echo "Kha nang Telnet con phu thuoc dich vu Telnet cua may."
+  fi
+else
+  echo "User $ten khong ton tai."
+fi
